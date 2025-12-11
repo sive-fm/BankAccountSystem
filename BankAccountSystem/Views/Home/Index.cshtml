@@ -1,0 +1,110 @@
+﻿@{
+    ViewData["Title"] = "Bank Account System";
+}
+
+<style>
+    body {
+        background-color: #f0f8ff; /* soft bank blue */
+    }
+
+    .card {
+        border-radius: 15px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+    .dashboard .card-text {
+        font-weight: bold;
+        font-size: 1.5rem;
+    }
+
+    .balance-positive {
+        color: green;
+    }
+
+    .balance-low {
+        color: red;
+    }
+
+    .btn-custom {
+        font-weight: bold;
+        padding: 10px 20px;
+    }
+</style>
+
+<div class="container mt-5">
+    <!-- Welcome Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 text-primary">Welcome to MyBank</h1>
+        <p class="lead">Your simple and secure online banking system.</p>
+        <hr class="my-4">
+    </div>
+
+    <!-- Dashboard -->
+    <div class="row text-center mb-5 dashboard">
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Accounts</h5>
+                    <p class="card-text">@ViewBag.TotalAccounts</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Balance (R)</h5>
+                    @{
+                        var balanceClass = (ViewBag.TotalBalance < 100) ? "balance-low" : "balance-positive";
+                    }
+                    <p class="card-text @balanceClass">@ViewBag.TotalBalance.ToString("F2")</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Savings Accounts</h5>
+                    <p class="card-text">@ViewBag.SavingsCount</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Current Accounts</h5>
+                    <p class="card-text">@ViewBag.CurrentCount</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Cards -->
+    <div class="row justify-content-center">
+        <!-- Open Account Card -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h3 class="card-title text-success">Open a New Account</h3>
+                    <p class="card-text">Start your banking journey by creating a savings or current account.</p>
+                    <a href="/Bank/CreateAccount" class="btn btn-success btn-custom mt-2">Open Account</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- View Accounts Card -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h3 class="card-title text-info">View Accounts</h3>
+                    <p class="card-text">See all existing bank accounts and balances in the system.</p>
+                    <a href="/Bank/ViewAccounts" class="btn btn-info btn-custom mt-2">View Accounts</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

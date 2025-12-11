@@ -1,0 +1,73 @@
+﻿@model BankAccountSystem.Models.BankAccount
+
+@{
+    ViewData["Title"] = "Deposit / Withdraw";
+}
+
+<style>
+    body {
+        background-color: #f0f8ff;
+    }
+
+    .balance {
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    .balance-positive {
+        color: green;
+    }
+
+    .balance-low {
+        color: red;
+    }
+
+    .btn-submit {
+        background-color: #007bff;
+        color: white;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Transaction for @Model.FullName</h2>
+
+    @if (ViewBag.Error != null)
+    {
+        <p class="text-danger text-center">@ViewBag.Error</p>
+    }
+    @if (ViewBag.Message != null)
+    {
+        <p class="text-success text-center">@ViewBag.Message</p>
+    }
+
+    <div class="card mx-auto shadow-sm" style="max-width: 500px;">
+        <div class="card-body">
+            <p><strong>Account ID:</strong> @Model.AccountID</p>
+            <p><strong>Account Type:</strong> @Model.AccountType</p>
+            @{
+                var balanceClass = Model.Balance < 100 ? "balance-low" : "balance-positive";
+            }
+            <p><strong>Current Balance:</strong> <span class="balance @balanceClass">R @Model.Balance.ToString("F2")</span></p>
+
+            <form method="post">
+                <div class="mb-3">
+                    <label>Amount (R)</label>
+                    <input type="number" name="amount" step="0.01" class="form-control" required placeholder="Enter amount">
+                </div>
+                <div class="mb-3">
+                    <label>Transaction Type</label>
+                    <select name="type" class="form-control" required>
+                        <option value="Deposit">Deposit</option>
+                        <option value="Withdraw">Withdraw</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-submit w-100">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/Bank/ViewAccounts" class="btn btn-secondary">Back to Accounts</a>
+    </div>
+</div>

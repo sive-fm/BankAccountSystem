@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Account Created";
+    string name = ViewBag.Name as string;
+}
+
+<h2>Account Created Successfully!</h2>
+
+@if (!string.IsNullOrEmpty(name))
+{
+    <p>Congratulations, <strong>@name</strong>! Your bank account has been opened.</p>
+}
+else
+{
+    <p>Your bank account has been opened successfully!</p>
+}
+
+<p><a href="/Bank/CreateAccount">Create Another Account</a></p>
